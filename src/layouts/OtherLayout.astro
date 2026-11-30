@@ -7,7 +7,7 @@ import "../../styles/global.css";
 interface Props {
   title?: string;
   pageTitle?: string;
-  bg?: "night" | "storm" | "flower" | "wind" ;
+  bg?: "night" | "storm" | "flower" | "wind" | "main" | "epi";
   title_icon_posi?: "left" | "center" | "right";
   title_icon_offset?: number;
 }
@@ -103,6 +103,29 @@ const iconSrc = `/icon/icon_${bg}.svg`;
       #E7B9A0 100%
     );
   }
+
+  /* main */
+  :global(body.bg-main) {
+    background: linear-gradient(
+      180deg,
+      #4b4b4b 0%,
+      #0e182b 30%,
+      #6b261c 65%,
+      #aba36c 100%
+    );
+  }
+
+  /* 終演 */
+  :global(body.bg-epi) {
+    background: linear-gradient(
+      180deg,
+      #3e5f79 0%,
+      #8c9bb2 35%,
+      #bd91a1 65%,
+      #deb994 100%
+    );
+  }
+
 
   /* 風 */
   :global(body.bg-wind) {
