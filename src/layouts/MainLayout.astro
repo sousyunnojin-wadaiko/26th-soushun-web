@@ -3,17 +3,45 @@ import "../../styles/global.css";
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = "第26回 和太鼓 早春の陣" } = Astro.props;
+const {
+  title = "第26回 和太鼓 早春の陣",
+  description = "第26回 和太鼓 早春の陣 特設ホームページ。公演情報、出演団体、予約、会場へのアクセスをご案内します。",
+} = Astro.props;
+
+const siteUrl = "https://26th-soushun-web.vercel.app";
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 ---
 
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="google-site-verification" content="2jyt-F18jfOVEsY_lvjz5MGUR7LsfwGm8JzqcFk8j2E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Basic metadata -->
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.href} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- Google Search Console -->
+    <meta name="google-site-verification" content="2jyt-F18jfOVEsY_lvjz5MGUR7LsfwGm8JzqcFk8j2E" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="第26回 和太鼓 早春の陣" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:locale" content="ja_JP" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
   </head>
   <body class="main-bg overflow-x-hidden">
     <slot />
