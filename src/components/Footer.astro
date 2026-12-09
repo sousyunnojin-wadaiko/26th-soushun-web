@@ -17,8 +17,25 @@ const footerLinks = [
 ];
 ---
 
-<div class="footer-image">
-  <img src={footerImage} alt="" />
+<div class="relative w-full">
+  <!-- 画像1：背景 -->
+  <img
+    src="footer_img.svg"
+    alt=""
+    class="block w-full h-auto"
+  />
+
+  <!-- 画像2：上に重ねる -->
+  <img
+    src="/footer_people.png"
+    alt=""
+    class="absolute"
+    style="
+      bottom: 0%;
+      right: 5%;
+      width: 250px;
+    "
+  />
 </div>
 
 <footer class="footer">
